@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fanpage Batmana - Wiktor Janowski</title>
+  <style>
+    *{box-sizing:border-box}
+    body{font-family:Arial, Helvetica, sans-serif;margin:0;color:#222;line-height:1.4;background-color:#f4f4f4}
+    a{color:#0066cc;text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    header{background:#0b74de;color:white;padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:700}
+    nav a{margin-left:12px;color:white}
+
+    main{padding:20px}
+    .container{max-width:1000px;margin:0 auto}
+
+    .page{display:none}
+    .page.active{display:block}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+    .grid img{width:100%;height:auto;border-radius:6px}
+
+    footer{background:#f2f2f2;padding:12px 16px;text-align:center;border-top:1px solid #ddd}
+
+    .align-left{text-align:left}
+    .align-right{text-align:right}
+
+    .btn{display:inline-block;padding:8px 12px;border-radius:6px;border:1px solid #0b74de;background:white;color:#0b74de;cursor:pointer}
+    .btn.secondary{background:#0b74de;color:white}
+
+    @media (max-width:600px){
+      header{flex-direction:column;align-items:flex-start}
+      nav a{display:inline-block;margin:8px 6px 0 0}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Fanpage Batmana</div>
+    <nav>
+      <a href="#" onclick="showPage('home')">Start</a>
+      <a href="#" onclick="showPage('about')">O mnie</a>
+      <a href="#" onclick="showPage('batman')">O Batmanie</a>
+      <a href="#" onclick="showPage('gallery')">Galeria</a>
+      <a href="#" onclick="showPage('contact')">Kontakt</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Strona startowa -->
+    <section id="home" class="page active">
+      <h1>Witaj na moim fanpage'u Batmana!</h1>
+      <p class="align-left">To jest prosta strona o Batmanie przygotowana przez Wiktora Janowskiego, ucznia 4 klasy technikum. Znajdziesz tu kilka ciekawostek o Batmanie, zdjęcia oraz link, jeśli chcesz dowiedzieć się więcej.</p>
+
+      <p>
+        <strong>Dowiedz się więcej o Batmanie tutaj:</strong><br>
+        <a href="https://www.google.com/search?client=opera-gx&q=batman&sourceid=opera&ie=UTF-8&oe=UTF-8" target="_blank">Więcej o Batmanie</a>
+      </p>
+
+      <p>Możesz ustawić wyrównanie tekstu przyciskami:</p>
+      <button class="btn" onclick="setAlign('left')">Wyrównaj do lewej</button>
+      <button class="btn" onclick="setAlign('right')">Wyrównaj do prawej</button>
+    </section>
+
+    <!-- O mnie -->
+    <section id="about" class="page">
+      <h2>O mnie</h2>
+      <p class="align-left">Mam na imię <strong>Wiktor Janowski</strong>. Chodzę do 4 klasy technikum. Lubię Batmana oraz ćwiczę na siłowni. Interesuję się superbohaterami i filmami akcji.</p>
+    </section>
+
+    <!-- O Batmanie -->
+    <section id="batman" class="page">
+      <h2>Kim jest Batman?</h2>
+      <p class="align-left">Batman to fikcyjny superbohater z komiksów DC Comics. Jego prawdziwe imię to <strong>Bruce Wayne</strong>. Jest milionerem, który po tragicznej śmierci rodziców postanowił walczyć z przestępczością w Gotham City.</p>
+
+      <p class="align-left">Nie ma nadludzkich mocy – polega na swojej inteligencji, sile, sprzęcie i treningu. Jego symbolem jest nietoperz, który budzi strach wśród przestępców.</p>
+
+      <h3>Najważniejsze filmy o Batmanie</h3>
+      <ul class="align-left">
+        <li>Batman (1989) – reż. Tim Burton</li>
+        <li>Trylogia Mrocznego Rycerza (2005–2012) – reż. Christopher Nolan</li>
+        <li>The Batman (2022) – reż. Matt Reeves</li>
+      </ul>
+    </section>
+
+    <!-- Galeria -->
+    <section id="gallery" class="page">
+      <h2>Galeria Batmana</h2>
+
+      <!-- duże zdjęcie -->
+      <img src="images/batman.webp" alt="Batman" style="max-width:400px;border-radius:8px;display:block;margin:0 auto 16px;">
+
+      <div class="grid">
+        <img src="images/batmanfoto.jpg" alt="Batman 1">
+        <img src="images/batman zdjecie.jpg" alt="Batman 2">
+      </div>
+
+      <h3>Wideo o Batmanie</h3>
+      <p>Oto filmik o Batmanie:</p>
+      <div style="max-width:560px;margin:0 auto;">
+        <iframe width="100%" height="315" src="https://www.youtube.com/embed/mqqft2x_Aa4" title="Film o Batmanie" frameborder="0" allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <!-- Kontakt -->
+    <section id="contact" class="page">
+      <h2>Kontakt</h2>
+      <p>Masz pytania? Napisz do mnie:</p>
+      <p><a href="mailto:wiktor.janowski@example.com">wiktor.janowski@example.com</a></p>
+    </section>
+  </main>
+
+  <footer>
+    Made by Wiktor Janowski
+  </footer>
+
+  <script>
+    function showPage(id){
+      document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active')});
+      var p = document.getElementById(id);
+      if(p) p.classList.add('active');
+      window.scrollTo(0,0);
+    }
+
+    function setAlign(dir){
+      document.querySelectorAll('p').forEach(function(p){
+        p.classList.remove('align-left','align-right');
+        if(dir==='left') p.classList.add('align-left');
+        if(dir==='right') p.classList.add('align-right');
+      });
+    }
+
+    (function(){
+      var h = location.hash.replace('#','');
+      if(h) showPage(h);
+    })();
+  </script>
+</body>
+</html>
